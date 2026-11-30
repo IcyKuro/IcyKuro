@@ -372,7 +372,7 @@ def banner(t) -> str:
     out.append(P(path(big, 4, nx - 44 - 22, ny - 28 - 22), fg))
     out.append(P(path(small, 3, nx - 20 - 10.5, ny - 62 - 10.5), fg))
     # signal wifi au-dessus du coin droit du "G", orienté vers l'extérieur
-    wx, wy = nx + name_w + 8, ny + 6
+    wx, wy = nx + name_w + 26, ny - 8
     out.append(P(path(wifi_cells(mirror=True), 3, wx - 12.5 * 3, wy - 12.5 * 3), fg))
 
     # sous-titre
