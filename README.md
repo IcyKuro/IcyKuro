@@ -5,21 +5,23 @@
   <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en BUT informatique 2" width="100%">
 </picture>
 
-<br>
+<br><br><br>
 
 <a href="https://icykuro.github.io/vibolhing.fr/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
-    <img src="assets/btn-portfolio-light.svg" alt="Voir mon portfolio" height="56">
+    <img src="assets/btn-portfolio-light.svg" alt="Voir mon portfolio" height="52">
   </picture>
 </a>
 &nbsp;
 <a href="https://www.linkedin.com/in/vibol-hing/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
-    <img src="assets/btn-linkedin-light.svg" alt="Me retrouver sur LinkedIn" height="56">
+    <img src="assets/btn-linkedin-light.svg" alt="Me retrouver sur LinkedIn" height="52">
   </picture>
 </a>
+
+<br><br><br>
 
 </div>
 
@@ -28,7 +30,7 @@
   <img src="assets/title-apropos-light.svg" alt="À propos" width="100%">
 </picture>
 
-Étudiant en BUT informatique, j'aime relier du code propre à des interfaces soignées, et je ne lâche pas un bug avant de l'avoir compris.
+Étudiant en BUT informatique, j'aime relier du code propre à des interfaces soignées, et je cherche toujours la petite idée qui rend un projet meilleur.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/title-skills-dark.svg">
@@ -37,12 +39,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/row-programmation-dark.svg">
-  <img src="assets/row-programmation-light.svg" alt="Programmation : Java, C, C#, Python, Android Studio" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/row-creation-dark.svg">
-  <img src="assets/row-creation-light.svg" alt="Création numérique : Blender, Figma, Unity" width="100%">
+  <img src="assets/row-programmation-light.svg" alt="Programmation : Java, C, C#, Python" width="100%">
 </picture>
 
 <picture>
@@ -53,6 +50,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/row-back-dark.svg">
   <img src="assets/row-back-light.svg" alt="Back-end : PHP, SQL, Node.js, MongoDB, API REST, SQLite, PostgreSQL" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/row-creation-dark.svg">
+  <img src="assets/row-creation-light.svg" alt="Création numérique : Blender, Figma, Unity" width="100%">
 </picture>
 
 <picture>
@@ -67,7 +69,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/row-outils-dark.svg">
-  <img src="assets/row-outils-light.svg" alt="Environnement et outils : Git, GitHub, Jira, GanttProject, Xampp, Docker" width="100%">
+  <img src="assets/row-outils-light.svg" alt="Environnement et outils : Git, GitHub, Jira, Linear, GanttProject, Xampp, Docker" width="100%">
 </picture>
 
 <picture>

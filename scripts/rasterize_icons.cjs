@@ -14,8 +14,8 @@ const si = require("simple-icons");
 
 const SLUGS = [
   "python", "javascript", "typescript", "php", "c", "html5", "css3", "react", "nodedotjs", "vite",
-  "androidstudio", "blender", "figma", "unity", "mongodb", "sqlite", "postgresql",
-  "git", "github", "jira", "xampp", "docker",
+  "blender", "figma", "unity", "mongodb", "sqlite", "postgresql",
+  "git", "github", "jira", "linear", "linkedin", "xampp", "docker",
 ];
 const N = 20; // taille de la grille
 const SS = 8; // sur-échantillonnage pour lisser avant seuillage

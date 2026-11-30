@@ -30,10 +30,7 @@ THEMES = {
 # ---------------------------------------------------------------------------
 SKILL_GROUPS = [
     ("row-programmation", "PROGRAMMATION", [
-        ("JAVA", "java"), ("C", "c"), ("C#", "csharp"), ("PYTHON", "python"), ("ANDROID", "androidstudio"),
-    ]),
-    ("row-creation", "CRÉATION NUMÉRIQUE", [
-        ("BLENDER", "blender"), ("FIGMA", "figma"), ("UNITY", "unity"),
+        ("JAVA", "java"), ("C", "c"), ("C#", "csharp"), ("PYTHON", "python"),
     ]),
     ("row-front", "FRONT-END", [
         ("HTML", "html5"), ("CSS", "css3"), ("JS", "javascript"), ("VITE", "vite"),
@@ -43,9 +40,12 @@ SKILL_GROUPS = [
         ("PHP", "php"), ("SQL", "sql"), ("NODE", "nodedotjs"), ("MONGODB", "mongodb"),
         ("API", "api"), ("SQLITE", "sqlite"), ("PGSQL", "postgresql"),
     ]),
+    ("row-creation", "CRÉATION NUMÉRIQUE", [
+        ("BLENDER", "blender"), ("FIGMA", "figma"), ("UNITY", "unity"),
+    ]),
     ("row-outils", "ENVIRONNEMENT ET OUTILS", [
-        ("GIT", "git"), ("GITHUB", "github"), ("JIRA", "jira"), ("GANTT", "gantt"),
-        ("XAMPP", "xampp"), ("DOCKER", "docker"),
+        ("GIT", "git"), ("GITHUB", "github"), ("JIRA", "jira"), ("LINEAR", "linear"),
+        ("GANTT", "gantt"), ("XAMPP", "xampp"), ("DOCKER", "docker"),
     ]),
 ]
 # Compétences humaines, affichées en pastilles (pas d'icône).
@@ -54,7 +54,7 @@ SOFT_SKILLS = ("row-humaines", "COMPÉTENCES HUMAINES", [
 ])
 SECTION_TITLES = [("title-apropos", "À PROPOS"), ("title-skills", "SKILLS"),
                   ("title-outils", "OUTILS"), ("title-stats", "STATS")]
-BUTTONS = [("btn-portfolio", "PORTFOLIO"), ("btn-linkedin", "LINKEDIN")]
+BUTTONS = [("btn-portfolio", "PORTFOLIO", "portfolio", True), ("btn-linkedin", "LINKEDIN", "linkedin", False)]
 
 # Java n'existe plus dans simple-icons, la tasse est dessinée à la main.
 ICONS["java"] = [
@@ -122,19 +122,12 @@ ICONS["gantt"] = _grid_from_rects([
     (6, 3, 12, 5), (9, 8, 16, 10), (7, 13, 14, 14 + 0),
 ])
 
-# Android Studio et PostgreSQL : trop fins une fois réduits en 20x20, dessinés à la main.
-ICONS["androidstudio"] = _B * 5 + [
-    ".....#........#.....",
-    "......#......#......",
-    "....############....",
-    "...##############...",
-    "..################..",
-    "..####..####..####..",
-    "..####..####..####..",
-    "..################..",
-    "..################..",
-    "..################..",
-] + _B * 5
+ICONS["portfolio"] = _grid_from_rects([
+    (1, 3, 18, 4), (1, 3, 2, 16), (17, 3, 18, 16), (1, 15, 18, 16),
+    (4, 8, 15, 9), (4, 11, 11, 12),
+])
+
+# PostgreSQL : trop fin une fois réduit en 20x20, dessiné à la main.
 
 
 def _elephant():
@@ -301,36 +294,6 @@ def sparkle(r: int = 5) -> set[tuple[int, int]]:
     }
 
 
-def ring(r: float, thick: float = 1.3) -> set[tuple[int, int]]:
-    size = math.ceil(r + 1)
-    return {
-        (x + size, y + size)
-        for x in range(-size, size + 1)
-        for y in range(-size, size + 1)
-        if r - thick <= math.hypot(x, y) <= r + 0.4
-    }
-
-
-def smiley() -> set[tuple[int, int]]:
-    """Visage dans un cercle. Le centre est la case (7, 7)."""
-    cells = ring(5.2)
-    c = 7
-    cells |= {(c - 2, c - 2), (c - 2, c - 1), (c + 2, c - 2), (c + 2, c - 1)}
-    cells |= {(c - 2, c + 1), (c - 1, c + 2), (c, c + 2), (c + 1, c + 2), (c + 2, c + 1)}
-    return cells
-
-
-def heart() -> set[tuple[int, int]]:
-    rows = [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."]
-    return {(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "#"}
-
-
-def sun() -> set[tuple[int, int]]:
-    cells = {(x + 4, y + 4) for x in (-1, 0, 1) for y in (-1, 0, 1)}
-    cells |= {(4, 0), (4, 8), (0, 4), (8, 4), (1, 1), (7, 1), (1, 7), (7, 7)}
-    return cells
-
-
 def stepped(w: float, h: float, s: float) -> str:
     """Rectangle aux coins en escalier."""
     return (f"M{2*s:g},0H{w-2*s:g}V{s:g}H{w-s:g}V{2*s:g}H{w:g}V{h-2*s:g}H{w-s:g}V{h-s:g}H{w-2*s:g}"
@@ -380,7 +343,9 @@ def banner(t) -> str:
     bg, fg = t["bg"], t["fg"]
     h, px = 280, 5
     out = [P(stepped(W, h, 6), bg)]
-    out.append(centered_text("MON PROFIL GITHUB", 2, W / 2, 28, fg))
+    # taille non entière, donc lissée pour garder une épaisseur de trait régulière
+    cells, cols = text_cells("MON PROFIL GITHUB")
+    out.append(P(path(cells, 1.5, (W - cols * 1.5) / 2, 30), fg, extra='shape-rendering="geometricPrecision" '))
 
     # le nom
     name_cells, cols = text_cells("Vibol HING", bold=True)
@@ -389,10 +354,16 @@ def banner(t) -> str:
     out.append(P(path(name_cells, px, nx, ny), fg))
 
     # étoiles à gauche et sourire à droite, un peu à l'écart du nom
-    big, small, face = sparkle(5), sparkle(3), smiley()
+    big, small = sparkle(5), sparkle(3)
     out.append(P(path(big, 4, nx - 44 - 22, ny - 28 - 22), fg))
     out.append(P(path(small, 3, nx - 20 - 10.5, ny - 62 - 10.5), fg))
-    out.append(P(path(face, 3, nx + name_w + 20 - 22.5, ny - 46 - 22.5), fg))
+    # smiley du portfolio : deux barres et un sourire, inclinés, en traits arrondis
+    fx, fy = nx + name_w + 22, ny - 40
+    out.append(
+        f'<g transform="translate({n(fx)} {n(fy)}) rotate(-14) scale(1.2)" fill="none" stroke="{fg}" '
+        f'stroke-width="5" stroke-linecap="round" shape-rendering="geometricPrecision">'
+        '<path d="M-8 -14V-3M8 -14V-3"/><path d="M-12 5Q0 18 12 5"/></g>'
+    )
 
     # sous-titre
     out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 2", 2, W / 2, ny + 15 * px + 26, fg))
@@ -412,16 +383,33 @@ def title(t, label: str) -> str:
     return svg(W, h, "".join(out), label.title())
 
 
-def button(t, label: str) -> str:
+def arrow_up_right() -> set[tuple[int, int]]:
+    """Flèche qui pointe en haut à droite, 8x8."""
+    cells = {(x, y) for x in range(2, 8) for y in (0, 1)}
+    cells |= {(x, y) for x in (6, 7) for y in range(0, 6)}
+    cells |= {(i, 7 - i) for i in range(0, 7)} | {(i + 1, 7 - i) for i in range(0, 7)}
+    return cells
+
+
+def button(t, label: str, icon: str, filled: bool) -> str:
+    """Bouton : icône | libellé | flèche. Plein pour l'action principale, contour pour l'autre."""
     bg, fg = t["bg"], t["fg"]
-    w, h, sh, b = 260, 64, 6, 4
-    cells, cols = text_cells(label + " >")
+    w, h, sh, b, cell = 330, 64, 6, 4, 64
+    body, ink = (fg, bg) if filled else (bg, fg)
     px = 3
+    cells, cols = text_cells(label)
+    icon_cells = {(x, y) for y, line in enumerate(ICONS[icon]) for x, c in enumerate(line) if c == "#"}
+    arrow = arrow_up_right()
     out = [
         f'<g opacity="{t["shadow"]}"><path fill="{fg}" transform="translate({sh} {sh})" d="{stepped(w, h, 4)}"/></g>',
         P(stepped(w, h, 4), fg),
-        f'<path fill="{bg}" transform="translate({b} {b})" d="{stepped(w - 2*b, h - 2*b, 3)}"/>',
-        P(path(cells, px, (w - cols * px) / 2, (h - 7 * px) / 2), fg),
+        f'<path fill="{body}" transform="translate({b} {b})" d="{stepped(w - 2*b, h - 2*b, 3)}"/>',
+        # séparateurs verticaux
+        f'<rect fill="{ink}" x="{cell}" y="{b}" width="{b}" height="{h - 2*b}"/>',
+        f'<rect fill="{ink}" x="{w - cell - b}" y="{b}" width="{b}" height="{h - 2*b}"/>',
+        P(path(icon_cells, 2, (cell - 40) / 2 + 2, (h - 40) / 2), ink),
+        P(path(text_cells(label)[0], px, cell + b + (w - 2 * cell - 2 * b - cols * px) / 2, (h - 7 * px) / 2), ink),
+        P(path(arrow, 3, w - cell - b + b + (cell - 24) / 2 - 2, (h - 24) / 2), ink),
     ]
     return svg(w + sh, h + sh, "".join(out), label.title())
 
@@ -482,14 +470,9 @@ def chips(t, group_label: str, items) -> str:
 def footer(t) -> str:
     fg = t["fg"]
     h = 96
-    cells, cols = text_cells("N'HÉSITEZ PAS À ME CONTACTER :)")
-    px = 3
-    total = 7 * 5 + 16 + cols * px
-    x0 = (W - total) / 2
     out = [
         P(dotted(28, W - 28, 16), fg),
-        P(path(heart(), 5, x0, 44), fg, "k"),
-        P(path(cells, px, x0 + 7 * 5 + 16, 44 + 4), fg),
+        centered_text("N'HÉSITEZ PAS À ME CONTACTER :)", 3, W / 2, 48, fg),
     ]
     return svg(W, h, "".join(out), "N'hésitez pas à me contacter")
 
@@ -498,7 +481,7 @@ def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     jobs = [("banner", lambda t: banner(t))]
     jobs += [(name, (lambda lab: lambda t: title(t, lab))(lab)) for name, lab in SECTION_TITLES]
-    jobs += [(name, (lambda lab: lambda t: button(t, lab))(lab)) for name, lab in BUTTONS]
+    jobs += [(name, (lambda lab, ic, fl: lambda t: button(t, lab, ic, fl))(lab, ic, fl)) for name, lab, ic, fl in BUTTONS]
     jobs += [(name, (lambda lab, its: lambda t: tiles(t, lab, its))(lab, its)) for name, lab, its in SKILL_GROUPS]
     jobs += [(SOFT_SKILLS[0], lambda t: chips(t, SOFT_SKILLS[1], SOFT_SKILLS[2]))]
     jobs += [("footer", lambda t: footer(t))]
