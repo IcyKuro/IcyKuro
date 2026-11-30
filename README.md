@@ -5,6 +5,8 @@
   <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en BUT informatique 2" width="100%">
 </picture>
 
+<br>
+
 <a href="https://icykuro.github.io/vibolhing.fr/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
@@ -34,13 +36,28 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/row-langages-dark.svg">
-  <img src="assets/row-langages-light.svg" alt="Langages : Java, Python, JavaScript, TypeScript, PHP, C, HTML, CSS" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/row-programmation-dark.svg">
+  <img src="assets/row-programmation-light.svg" alt="Programmation : Java, C, C#, Python, Android Studio" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/row-web-dark.svg">
-  <img src="assets/row-web-light.svg" alt="Web et data : React, Node.js, Vue.js, SQL" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/row-creation-dark.svg">
+  <img src="assets/row-creation-light.svg" alt="Création numérique : Blender, Figma, Unity" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/row-front-dark.svg">
+  <img src="assets/row-front-light.svg" alt="Front-end : HTML, CSS, JavaScript, Vite, React, TypeScript" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/row-back-dark.svg">
+  <img src="assets/row-back-light.svg" alt="Back-end : PHP, SQL, Node.js, MongoDB, API REST, SQLite, PostgreSQL" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/row-humaines-dark.svg">
+  <img src="assets/row-humaines-light.svg" alt="Compétences humaines : autonomie, travail en équipe, adaptabilité, gestion de projet, force de proposition" width="100%">
 </picture>
 
 <picture>
@@ -50,7 +67,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/row-outils-dark.svg">
-  <img src="assets/row-outils-light.svg" alt="Outils : Git, GitHub, Docker, Linux, Figma, IntelliJ IDEA, Postman" width="100%">
+  <img src="assets/row-outils-light.svg" alt="Environnement et outils : Git, GitHub, Jira, GanttProject, Xampp, Docker" width="100%">
 </picture>
 
 <picture>
@@ -73,5 +90,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" alt="Merci de ta visite" width="100%">
+  <img src="assets/footer-light.svg" alt="N'hésitez pas à me contacter :)" width="100%">
 </picture>

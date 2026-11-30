@@ -13,12 +13,13 @@ const { chromium } = require("playwright");
 const si = require("simple-icons");
 
 const SLUGS = [
-  "python", "javascript", "typescript", "php", "c", "html5", "css3",
-  "react", "nodedotjs", "vuedotjs",
-  "git", "github", "docker", "linux", "figma", "intellijidea", "postman",
+  "python", "javascript", "typescript", "php", "c", "html5", "css3", "react", "nodedotjs", "vite",
+  "androidstudio", "blender", "figma", "unity", "mongodb", "sqlite", "postgresql",
+  "git", "github", "jira", "xampp", "docker",
 ];
 const N = 20; // taille de la grille
 const SS = 8; // sur-échantillonnage pour lisser avant seuillage
+const THRESH = { postgresql: 0.25, sqlite: 0.4 }; // seuil plus bas pour épaissir les traits fins
 
 (async () => {
   const icons = SLUGS.map((slug) => {
@@ -30,7 +31,7 @@ const SS = 8; // sur-échantillonnage pour lisser avant seuillage
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const result = await page.evaluate(
-    ({ icons, N, SS }) => {
+    ({ icons, N, SS, THRESH }) => {
       const out = {};
       for (const { slug, path } of icons) {
         const p = new Path2D(path);
@@ -69,7 +70,7 @@ const SS = 8; // sur-échantillonnage pour lisser avant seuillage
             for (let y = 0; y < SS; y++)
               for (let x = 0; x < SS; x++)
                 sum += d[((gy * SS + y) * size + gx * SS + x) * 4 + 3];
-            row += sum / (SS * SS * 255) >= 0.5 ? "#" : ".";
+            row += sum / (SS * SS * 255) >= (THRESH[slug] ?? 0.5) ? "#" : ".";
           }
           rows.push(row);
         }
@@ -77,7 +78,7 @@ const SS = 8; // sur-échantillonnage pour lisser avant seuillage
       }
       return out;
     },
-    { icons, N, SS }
+    { icons, N, SS, THRESH }
   );
   await browser.close();
 
