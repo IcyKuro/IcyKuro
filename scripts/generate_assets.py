@@ -295,16 +295,16 @@ def sparkle(r: int = 5) -> set[tuple[int, int]]:
     }
 
 
-def wifi_cells(radii=(5.5, 10.5), size: int = 12) -> set[tuple[int, int]]:
-    """Signal wifi dont le centre est en bas à droite et qui rayonne vers le haut à gauche.
-    Le point d'origine est la case (size, size)."""
+def wifi_cells(radii=(5.5, 10.5), size: int = 12, mirror: bool = False) -> set[tuple[int, int]]:
+    """Signal wifi dont le centre est en bas à droite et qui rayonne vers le haut à gauche
+    (ou l'inverse avec mirror=True). Le point d'origine est la case (size, size)."""
     cells = set()
     for cy in range(-size, 1):
         for cx in range(-size, 1):
             r = math.hypot(cx, cy)
             on_arc = any(abs(r - R) <= 1.1 for R in radii)
             if on_arc or r <= 1.6:
-                cells.add((cx + size, cy + size))
+                cells.add(((-cx if mirror else cx) + size, cy + size))
     return cells
 
 
@@ -369,10 +369,11 @@ def banner(t) -> str:
 
     # étoiles à gauche et sourire à droite, un peu à l'écart du nom
     big, small = sparkle(5), sparkle(3)
-    out.append(P(path(big, 4, nx - 80 - 22, ny - 30 - 22), fg))
-    out.append(P(path(small, 3, nx - 52 - 10.5, ny - 64 - 10.5), fg))
-    # signal wifi au-dessus du coin gauche du "V"
-    out.append(P(path(wifi_cells(), 3, nx - 8 - 12 * 3 - 1.5, ny + 6 - 12 * 3 - 1.5), fg))
+    out.append(P(path(big, 4, nx - 44 - 22, ny - 28 - 22), fg))
+    out.append(P(path(small, 3, nx - 20 - 10.5, ny - 62 - 10.5), fg))
+    # signal wifi au-dessus du coin droit du "G", orienté vers l'extérieur
+    wx, wy = nx + name_w + 8, ny + 6
+    out.append(P(path(wifi_cells(mirror=True), 3, wx - 12.5 * 3, wy - 12.5 * 3), fg))
 
     # sous-titre
     out.append(centered_text("ÉTUDIANT EN 3ÈME ANNÉE DE BUT INFORMATIQUE", 2, W / 2, ny + 15 * px + 26, fg))
