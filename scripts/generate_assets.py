@@ -376,7 +376,8 @@ def banner(t) -> str:
     # smiley du portfolio en pixels, penché vers le nom
     fx, fy = nx + name_w + 22, ny - 40
     face = {(x, y) for y, row in enumerate(SMILEY) for x, c in enumerate(row) if c == "#"}
-    out.append(P(path(face, 4, fx - 7.5 * 4, fy - 5.5 * 4), fg))
+    # lissé (pas de crispEdges) pour que GitHub, qui redimensionne l'image, garde le visage bien symétrique
+    out.append(P(path(face, 4, fx - 7.5 * 4, fy - 5.5 * 4), fg, extra='shape-rendering="geometricPrecision" '))
 
     # sous-titre
     out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 3", 2, W / 2, ny + 15 * px + 26, fg))
