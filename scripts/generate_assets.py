@@ -294,20 +294,18 @@ def sparkle(r: int = 5) -> set[tuple[int, int]]:
     }
 
 
-# Smiley du portfolio (deux barres et un sourire), penché vers le nom. Dessiné à la main, 15x13.
+# Smiley du portfolio (deux barres et un sourire), droit et symétrique. Dessiné à la main, 15x11.
 SMILEY = [
     "...............",
-    "......##.......",
-    "......##...##..",
-    ".....##....##..",
-    ".....##...##...",
-    "..........##...",
+    "....##...##....",
+    "....##...##....",
+    "....##...##....",
+    "....##...##....",
     "...............",
-    ".##............",
-    "..##...........",
-    "..###.......##.",
-    "...###.....##..",
-    ".....#######...",
+    ".#...........#.",
+    ".##.........##.",
+    "..##.......##..",
+    "...#########...",
     "...............",
 ]
 
@@ -378,7 +376,7 @@ def banner(t) -> str:
     # smiley du portfolio en pixels, penché vers le nom
     fx, fy = nx + name_w + 22, ny - 40
     face = {(x, y) for y, row in enumerate(SMILEY) for x, c in enumerate(row) if c == "#"}
-    out.append(P(path(face, 4, fx - 7.5 * 4, fy - 6.5 * 4), fg))
+    out.append(P(path(face, 4, fx - 7.5 * 4, fy - 5.5 * 4), fg))
 
     # sous-titre
     out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 3", 2, W / 2, ny + 15 * px + 26, fg))
