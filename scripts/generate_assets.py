@@ -294,6 +294,24 @@ def sparkle(r: int = 5) -> set[tuple[int, int]]:
     }
 
 
+# Smiley du portfolio (deux barres et un sourire), penché vers le nom. Dessiné à la main, 15x13.
+SMILEY = [
+    "...............",
+    "......##.......",
+    "......##...##..",
+    ".....##....##..",
+    ".....##...##...",
+    "..........##...",
+    "...............",
+    ".##............",
+    "..##...........",
+    "..###.......##.",
+    "...###.....##..",
+    ".....#######...",
+    "...............",
+]
+
+
 def stepped(w: float, h: float, s: float) -> str:
     """Rectangle aux coins en escalier."""
     return (f"M{2*s:g},0H{w-2*s:g}V{s:g}H{w-s:g}V{2*s:g}H{w:g}V{h-2*s:g}H{w-s:g}V{h-s:g}H{w-2*s:g}"
@@ -357,17 +375,14 @@ def banner(t) -> str:
     big, small = sparkle(5), sparkle(3)
     out.append(P(path(big, 4, nx - 44 - 22, ny - 28 - 22), fg))
     out.append(P(path(small, 3, nx - 20 - 10.5, ny - 62 - 10.5), fg))
-    # smiley du portfolio : deux barres et un sourire, inclinés, en traits arrondis
+    # smiley du portfolio en pixels, penché vers le nom
     fx, fy = nx + name_w + 22, ny - 40
-    out.append(
-        f'<g transform="translate({n(fx)} {n(fy)}) rotate(-14) scale(1.2)" fill="none" stroke="{fg}" '
-        f'stroke-width="5" stroke-linecap="round" shape-rendering="geometricPrecision">'
-        '<path d="M-8 -14V-3M8 -14V-3"/><path d="M-12 5Q0 18 12 5"/></g>'
-    )
+    face = {(x, y) for y, row in enumerate(SMILEY) for x, c in enumerate(row) if c == "#"}
+    out.append(P(path(face, 4, fx - 7.5 * 4, fy - 6.5 * 4), fg))
 
     # sous-titre
-    out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 2", 2, W / 2, ny + 15 * px + 26, fg))
-    return svg(W, h, "".join(out), "Vibol HING, étudiant en BUT informatique 2")
+    out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 3", 2, W / 2, ny + 15 * px + 26, fg))
+    return svg(W, h, "".join(out), "Vibol HING, étudiant en BUT informatique 3")
 
 
 def title(t, label: str) -> str:
@@ -472,9 +487,9 @@ def footer(t) -> str:
     h = 96
     out = [
         P(dotted(28, W - 28, 16), fg),
-        centered_text("N'HÉSITEZ PAS À ME CONTACTER :)", 3, W / 2, 48, fg),
+        centered_text("N'HÉSITES PAS À ME CONTACTER :)", 3, W / 2, 48, fg),
     ]
-    return svg(W, h, "".join(out), "N'hésitez pas à me contacter")
+    return svg(W, h, "".join(out), "N'hésites pas à me contacter")
 
 
 def main() -> None:

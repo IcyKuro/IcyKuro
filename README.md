@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en BUT informatique 2" width="100%">
+  <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en BUT informatique 3" width="100%">
 </picture>
 
 <br><br><br>
@@ -30,7 +30,7 @@
   <img src="assets/title-apropos-light.svg" alt="À propos" width="100%">
 </picture>
 
-Étudiant en BUT informatique, j'aime relier du code propre à des interfaces soignées, et je cherche toujours la petite idée qui rend un projet meilleur.
+Étudiant en BUT informatique, j'aime relier du code propre à des interfaces soignées, toujours à la recherche de la petite idée qui rend un projet meilleur.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/title-skills-dark.svg">
@@ -92,5 +92,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" alt="N'hésitez pas à me contacter :)" width="100%">
+  <img src="assets/footer-light.svg" alt="N'hésites pas à me contacter :)" width="100%">
 </picture>
