@@ -219,6 +219,7 @@ _FONT_SRC = {
 ACCENTS = {  # lettre de base, cases de l'accent (au-dessus de la ligne 0)
     "À": ("A", [(1, -2), (2, -1)]),
     "É": ("E", [(3, -2), (2, -1)]),
+    "È": ("E", [(1, -2), (2, -1)]),
 }
 
 
@@ -374,8 +375,8 @@ def banner(t) -> str:
     out.append(P(path(wifi_cells(), 3, nx - 8 - 12 * 3 - 1.5, ny + 6 - 12 * 3 - 1.5), fg))
 
     # sous-titre
-    out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 3", 2, W / 2, ny + 15 * px + 26, fg))
-    return svg(W, h, "".join(out), "Vibol HING, étudiant en BUT informatique 3")
+    out.append(centered_text("ÉTUDIANT EN 3ÈME ANNÉE DE BUT INFORMATIQUE", 2, W / 2, ny + 15 * px + 26, fg))
+    return svg(W, h, "".join(out), "Vibol HING, étudiant en 3ème année de BUT informatique")
 
 
 def title(t, label: str) -> str:

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en BUT informatique 3" width="100%">
+  <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en 3ème année de BUT informatique" width="100%">
 </picture>
 
 <br><br><br>
