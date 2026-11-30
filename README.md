@@ -5,15 +5,14 @@
   <img src="assets/banner-light.svg" alt="Vibol HING, étudiant en BUT informatique 2" width="100%">
 </picture>
 
-<!-- À REMPLACER : mets l'adresse de ton portfolio et de ton profil LinkedIn à la place des # -->
-<a href="#">
+<a href="https://icykuro.github.io/vibolhing.fr/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
     <img src="assets/btn-portfolio-light.svg" alt="Voir mon portfolio" height="56">
   </picture>
 </a>
 &nbsp;
-<a href="#">
+<a href="https://www.linkedin.com/in/vibol-hing/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
     <img src="assets/btn-linkedin-light.svg" alt="Me retrouver sur LinkedIn" height="56">

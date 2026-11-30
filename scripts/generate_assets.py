@@ -286,36 +286,24 @@ def centered_text(s, px, cx, y, fill, bold=False, cls=""):
 # ---------------------------------------------------------------------------
 def banner(t) -> str:
     bg, fg = t["bg"], t["fg"]
-    h, px = 290, 5
+    h, px = 280, 5
     out = [P(stepped(W, h, 6), bg)]
-
-    # barre de navigation façon portfolio
-    cy = 36  # ligne centrale de la barre
-    out.append(P(path(ring(5.2), 3, 44 - 22.5, cy - 22.5), fg))
-    out.append(centered_text("(2025-2026)", 2, W / 2, cy - 7, fg))
-    out.append(P(path(ring(5.2), 3, W - 100 - 22.5, cy - 22.5), fg))
-    out.append(P(path(sun(), 2, W - 100 - 9, cy - 9), fg))
-    out.append(P("".join(f"M{W-68} {cy-10+i*8}h28v4h-28z" for i in range(3)), fg))
+    out.append(centered_text("MON PROFIL GITHUB", 2, W / 2, 28, fg))
 
     # le nom
     name_cells, cols = text_cells("Vibol HING", bold=True)
     nx, ny = (W - cols * px) / 2, 108
+    name_w = cols * px
     out.append(P(path(name_cells, px, nx, ny), fg))
-    right = nx + cols * px
 
-    # décorations : étoiles qui scintillent et sourire qui flotte
-    out.append(P(path(sparkle(6), 4, nx - 64, ny - 36), fg, "t1"))
-    out.append(P(path(sparkle(3), 4, nx - 8, ny - 66), fg, "t2"))
-    out.append(P(path(smiley(), 4, right - 40, ny - 62), fg, "up"))
-    out.append(P(path(sparkle(3), 4, right + 30, ny + 34), fg, "t3"))
-    out.append(P(path(sparkle(3), 4, nx - 110, ny + 64), fg, "t2"))
+    # étoiles à gauche et sourire à droite, placés comme sur le portfolio
+    big, small, face = sparkle(5), sparkle(3), smiley()
+    out.append(P(path(big, 4, nx - 24 - 22, ny - 12 - 22), fg))
+    out.append(P(path(small, 3, nx - 4 - 10.5, ny - 40 - 10.5), fg))
+    out.append(P(path(face, 3, nx + name_w + 4 - 19.5, ny - 27 - 19.5), fg))
 
-    # sous-titre + curseur
-    sub_cells, sub_cols = text_cells("ÉTUDIANT EN BUT INFORMATIQUE 2")
-    sx = (W - (sub_cols + 4) * 2) / 2
-    sy = ny + 15 * px + 26
-    out.append(P(path(sub_cells, 2, sx, sy), fg))
-    out.append(f'<rect class="k" fill="{fg}" x="{n(sx + (sub_cols + 2) * 2)}" y="{n(sy)}" width="8" height="14"/>')
+    # sous-titre
+    out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 2", 2, W / 2, ny + 15 * px + 26, fg))
     return svg(W, h, "".join(out), "Vibol HING, étudiant en BUT informatique 2")
 
 
@@ -325,10 +313,9 @@ def title(t, label: str) -> str:
     cells, cols = text_cells(label)
     tx, ty = 44, 26
     out = [
-        P(path(sparkle(3), 3, 8, ty), fg, "t1"),
+        P(path(sparkle(3), 3, 8, ty), fg),
         P(path(cells, px, tx, ty), fg),
-        P(dotted(tx + cols * px + 20, W - 44, ty + 12), fg),
-        P(path(sparkle(3), 3, W - 32, ty), fg, "t2"),
+        P(dotted(tx + cols * px + 20, W - 12, ty + 12), fg),
     ]
     return svg(W, h, "".join(out), label.title())
 
