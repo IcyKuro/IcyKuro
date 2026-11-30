@@ -294,20 +294,17 @@ def sparkle(r: int = 5) -> set[tuple[int, int]]:
     }
 
 
-# Smiley du portfolio (deux barres et un sourire), droit et symétrique. Dessiné à la main, 15x11.
-SMILEY = [
-    "...............",
-    "....##...##....",
-    "....##...##....",
-    "....##...##....",
-    "....##...##....",
-    "...............",
-    ".#...........#.",
-    ".##.........##.",
-    "..##.......##..",
-    "...#########...",
-    "...............",
-]
+def wifi_cells(radii=(5.5, 10.5), size: int = 12) -> set[tuple[int, int]]:
+    """Signal wifi dont le centre est en bas à droite et qui rayonne vers le haut à gauche.
+    Le point d'origine est la case (size, size)."""
+    cells = set()
+    for cy in range(-size, 1):
+        for cx in range(-size, 1):
+            r = math.hypot(cx, cy)
+            on_arc = any(abs(r - R) <= 1.1 for R in radii)
+            if on_arc or r <= 1.6:
+                cells.add((cx + size, cy + size))
+    return cells
 
 
 def stepped(w: float, h: float, s: float) -> str:
@@ -371,13 +368,10 @@ def banner(t) -> str:
 
     # étoiles à gauche et sourire à droite, un peu à l'écart du nom
     big, small = sparkle(5), sparkle(3)
-    out.append(P(path(big, 4, nx - 44 - 22, ny - 28 - 22), fg))
-    out.append(P(path(small, 3, nx - 20 - 10.5, ny - 62 - 10.5), fg))
-    # smiley du portfolio en pixels, penché vers le nom
-    fx, fy = nx + name_w + 22, ny - 40
-    face = {(x, y) for y, row in enumerate(SMILEY) for x, c in enumerate(row) if c == "#"}
-    # lissé (pas de crispEdges) pour que GitHub, qui redimensionne l'image, garde le visage bien symétrique
-    out.append(P(path(face, 4, fx - 7.5 * 4, fy - 5.5 * 4), fg, extra='shape-rendering="geometricPrecision" '))
+    out.append(P(path(big, 4, nx - 80 - 22, ny - 30 - 22), fg))
+    out.append(P(path(small, 3, nx - 52 - 10.5, ny - 64 - 10.5), fg))
+    # signal wifi au-dessus du coin gauche du "V"
+    out.append(P(path(wifi_cells(), 3, nx - 8 - 12 * 3 - 1.5, ny + 6 - 12 * 3 - 1.5), fg))
 
     # sous-titre
     out.append(centered_text("ÉTUDIANT EN BUT INFORMATIQUE 3", 2, W / 2, ny + 15 * px + 26, fg))
