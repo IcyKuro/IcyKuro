@@ -7,14 +7,14 @@
 
 <br><br><br>
 
-<a href="https://icykuro.github.io/vibolhing.fr/" target="_blank">
+<a href="https://icykuro.github.io/vibolhing.fr/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
     <img src="assets/btn-portfolio-light.svg" alt="Voir mon portfolio" height="52">
   </picture>
 </a>
 &nbsp;
-<a href="https://www.linkedin.com/in/vibol-hing/" target="_blank">
+<a href="https://www.linkedin.com/in/vibol-hing/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
     <img src="assets/btn-linkedin-light.svg" alt="Me retrouver sur LinkedIn" height="52">
